@@ -80,6 +80,7 @@ class TestPillowPicture:
     def test_url__placeholder(self, settings):
         settings.PICTURES["USE_PLACEHOLDERS"] = True
         assert self.picture_with_ratio.url == "/_pictures/image/4x3/800w.AVIF"
+        assert self.picture_without_ratio.url == "/_pictures/image/3x2/800w.AVIF"
 
     def test_height(self):
         assert self.picture_with_ratio.height == 600
