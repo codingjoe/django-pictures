@@ -80,7 +80,7 @@ class PillowPicture(Picture):
                     "ratio": (
                         f"{self.aspect_ratio.numerator}x{self.aspect_ratio.denominator}"
                         if self.aspect_ratio
-                        else None
+                        else "3x2"
                     ),
                     "file_type": self.file_type,
                 },
