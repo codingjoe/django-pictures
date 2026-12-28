@@ -8,11 +8,11 @@ jobs:
   dist:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v7
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v7.6.0
       - run: uvx --from build pyproject-build --sdist --wheel
       - run: uvx twine check dist/*
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@v7.0.2
         with:
           path: dist/*
   pytest-os:
@@ -28,10 +28,10 @@ jobs:
           - "windows-latest"
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v7
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v7.6.0
       - run: uv run --with=pytest-github-actions-annotate-failures pytest -m "not benchmark"
-      - uses: codecov/codecov-action@v7
+      - uses: codecov/codecov-action@v7.2.0
         with:
           use_oidc: true
           flags: ${{ matrix.os }}
@@ -51,12 +51,12 @@ jobs:
           - "6.1"
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v7
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v7.6.0
         with:
           python-version: ${{ matrix.python-version }}
       - run: uv run --with=pytest-github-actions-annotate-failures --group=test --with Django~=${{ matrix.django-version }}.0 pytest -m "not benchmark"
-      - uses: codecov/codecov-action@v7
+      - uses: codecov/codecov-action@v7.2.0
         with:
           use_oidc: true
           flags: py${{ matrix.python-version }}-dj${{ matrix.django-version }}
@@ -74,10 +74,10 @@ jobs:
           - "cleanup"
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v7
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v7.6.0
       - run: uv run --with=pytest-github-actions-annotate-failures --group=test --extra=${{ matrix.extras }} --with Django~=${{ matrix.django-version }}.0 pytest -m "not benchmark"
-      - uses: codecov/codecov-action@v7
+      - uses: codecov/codecov-action@v7.2.0
         with:
           use_oidc: true
           flags: ${{ matrix.extras }}

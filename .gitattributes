@@ -1,1 +1,2 @@
 *.html linguist-language=django
+.github/workflows/actions.lock linguist-generated=true
