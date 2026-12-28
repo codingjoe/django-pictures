@@ -26,7 +26,7 @@ Before you start, it can be a good idea to understand the fundamentals of
 [responsive images](https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images).
 
 Once you get a feeling how complicated things can get with all device types,
-you'll probably find a new appreciation for this package,
+you'll likely find a new appreciation for this package,
 and are ready to adopt in your project :)
 
 ```python
@@ -129,7 +129,7 @@ TASKS = {
 
 ### Placeholders
 
-This library comes with dynamically created placeholders to simplify local
+This library comes with dynamically created placeholders to ease local
 development. To enable them, add the following to enable the
 `PICTURES["USE_PLACEHOLDERS"]` setting and add the following URL configuration:
 
@@ -150,7 +150,7 @@ if app_settings.USE_PLACEHOLDERS:
 
 ### Legacy use-cases (email)
 
-Although the `picture`-tag is [adequate for most use-cases][caniuse-picture],
+Although the `picture`-tag is [sufficient for most use-cases][caniuse-picture],
 some remain, where a single `img` tag is necessary. Notably in email, where
 [most clients do support WebP][caniemail-webp] but not [srcset][caniemail-srcset].
 The template tag `img_url` returns a single size image URL.
@@ -214,7 +214,7 @@ We default to 12 columns, but you can override this setting, via the
 ### Container width
 
 Containers are commonly used to limit the maximum width of layouts,
-to promote better readability on larger screens. We default to `1200px`,
+to increase readability on larger screens. We default to `1200px`,
 but you can override this setting, via the `PICTURES["CONTAINER_WIDTH"]` setting.
 
 You may also set it to `None`, should you not use a container.
@@ -232,8 +232,8 @@ drastically increase your storage needs.
 
 ### Pixel densities
 
-Unless you really care that your images hold of if you hold your UHD phone very
-close to your eyeballs, you should be fine, serving at the default `1x` and `2x`
+Unless you care that your images hold up when you hold your UHD phone close
+to your eyeballs, you should be fine, serving at the default `1x` and `2x`
 densities.
 
 ### Async image processing
@@ -248,7 +248,7 @@ queue to your task backend configuration. You can override the queue name,
 via the `PICTURES["QUEUE_NAME"]` setting.
 
 If you want to run image processing on a separate backend, you can set the
-`PICTURES["BACKEND"]` setting to something other than `default`.
+`PICTURES["BACKEND"]` setting to a value other than `default`.
 
 You may also override the processor, for instance to process images with a
 custom pipeline of your own:
