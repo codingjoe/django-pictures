@@ -25,9 +25,8 @@ Responsive cross-browser image library using modern codes like AVIF & WebP.
 Before you start, it can be a good idea to understand the fundamentals of
 [responsive images](https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images).
 
-Once you get a feeling how complicated things can get with all device types,
-you'll likely find a new appreciation for this package,
-and are ready to adopt in your project :)
+Once you understand how complicated all device types can get, you'll appreciate
+this package and be ready to use it in your project :)
 
 ```python
 # models.py
@@ -129,9 +128,9 @@ TASKS = {
 
 ### Placeholders
 
-This library comes with dynamically created placeholders to ease local
-development. To enable them, add the following to enable the
-`PICTURES["USE_PLACEHOLDERS"]` setting and add the following URL configuration:
+This library provides dynamically generated placeholders for local development.
+To enable them, set `PICTURES["USE_PLACEHOLDERS"]` to `True` and add the following
+URL configuration:
 
 ```python
 # urls.py
@@ -150,8 +149,8 @@ if app_settings.USE_PLACEHOLDERS:
 
 ### Legacy use-cases (email)
 
-Although the `picture`-tag is [sufficient for most use-cases][caniuse-picture],
-some remain, where a single `img` tag is necessary. Notably in email, where
+Although the `picture`-tag [works for most use-cases][caniuse-picture], some
+remain where a single `img` tag is necessary. Notably in email, where
 [most clients do support WebP][caniemail-webp] but not [srcset][caniemail-srcset].
 The template tag `img_url` returns a single size image URL.
 In addition to the ratio, you will need to define the `file_type`
@@ -213,9 +212,9 @@ We default to 12 columns, but you can override this setting, via the
 
 ### Container width
 
-Containers are commonly used to limit the maximum width of layouts,
-to increase readability on larger screens. We default to `1200px`,
-but you can override this setting, via the `PICTURES["CONTAINER_WIDTH"]` setting.
+Containers limit the maximum width of layouts to keep them readable on larger
+screens. We default to `1200px`, but you can override this setting, via the
+`PICTURES["CONTAINER_WIDTH"]` setting.
 
 You may also set it to `None`, should you not use a container.
 
@@ -247,8 +246,8 @@ Images are processed on a separate queue by default, you will need to add the `p
 queue to your task backend configuration. You can override the queue name,
 via the `PICTURES["QUEUE_NAME"]` setting.
 
-If you want to run image processing on a separate backend, you can set the
-`PICTURES["BACKEND"]` setting to a value other than `default`.
+To process images on a separate Django task backend, set
+`PICTURES["BACKEND"]` to that backend's alias.
 
 You may also override the processor, for instance to process images with a
 custom pipeline of your own:
